@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mapa de Ciudades de Colombia - 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Cargar Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { width: 100%; height: 100vh; }
+    h2 { text-align: center; margin: 10px; font-family: Arial; }
+  </style>
+</head>
+<body>
+  <h2>Mapa Interactivo de Ciudades de Colombia - 2025</h2>
+  <div id="map"></div>
+
+  <script>
+    // Crear el mapa centrado en Colombia
+    var map = L.map('map').setView([5.0, -74.5], 6);
+
+    // Agregar capa base (OpenStreetMap)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Lista de lugares con coordenadas
+    var lugares = [
+      { nombre: "Bogotá", lat: 4.711000, lon: -74.072111 },
+      { nombre: "Medellín", lat: 6.244194, lon: -75.581194 },
+      { nombre: "Cali", lat: 3.451611, lon: -76.532000 },
+      { nombre: "Barranquilla", lat: 10.987806, lon: -74.788889 },
+      { nombre: "Cartagena", lat: 10.391000, lon: -75.479389 }
+    ];
+
+    // Agregar marcadores al mapa
+    lugares.forEach(function(lugar) {
+      L.marker([lugar.lat, lugar.lon])
+        .addTo(map)
+        .bindPopup("<b>" + lugar.nombre + "</b><br>Lat: " + lugar.lat + "<br>Lon: " + lugar.lon);
+    });
+
+    // Conectar las ciudades con una línea
+    var rutaCoords = lugares.map(l => [l.lat, l.lon]);
+    var ruta = L.polyline(rutaCoords, { color: 'red', weight: 3, opacity: 0.8 }).addTo(map);
+
+    // Ajustar el mapa para mostrar toda la ruta
+    map.fitBounds(ruta.getBounds());
+  </script>
+</body>
+</html>
